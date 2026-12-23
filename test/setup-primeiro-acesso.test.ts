@@ -43,6 +43,21 @@ describe("POST /api/setup", () => {
     expect((await signIn(DADOS.email, DADOS.password)).res.status).toBe(401);
   });
 
+  it.each([
+    ["o valor do exemplo antigo", "troque-por-uma-frase-so-sua"],
+    ["um codigo com menos de 12 caracteres", "onze-chars-"],
+    ["so espacos", "              "],
+  ])("recusa %s como SETUP_CODE e nao cria ninguem", async (_nome, fraco) => {
+    const res = await comSetupCode(fraco, () => primeiroAcesso({ code: fraco }));
+    expect(res.status).toBe(403);
+    expect(await res.json()).toEqual({ error: "codigo_fraco" });
+    expect((await signIn(DADOS.email, DADOS.password)).res.status).toBe(401);
+  });
+
+  it("aceita SETUP_CODE de 12 caracteres", async () => {
+    expect((await comSetupCode("doze-chars-1", () => primeiroAcesso({ code: "doze-chars-1" }))).status).toBe(200);
+  });
+
   it("recusa com 403 quando ja existe usuario, mesmo com o codigo certo", async () => {
     await createUser({ email: "alguem@exemplo.com", password: "senha-segura-123" });
     expect((await primeiroAcesso({})).status).toBe(403);

@@ -4,5 +4,6 @@
 # Se quiser definir os dois a mao, descomente (valor aleatorio; `openssl rand -base64 32`). Eles vencem o banco.
 # BETTER_AUTH_SECRET=
 # WEBHOOK_URL_SECRET=
-# Codigo que a tela de primeiro acesso pede para criar o admin. Sem ele, a tela nunca abre.
-SETUP_CODE=troque-por-uma-frase-so-sua
+# Codigo que a tela de primeiro acesso pede para criar o admin: uma frase so sua, com 12 caracteres ou mais.
+# Sem ele, a tela nunca abre.
+SETUP_CODE=

@@ -53,7 +53,7 @@
     "label": "CRM Simples",
     "bindings": {
       "SETUP_CODE": {
-        "description": "Um código que só você sabe (ex.: uma frase). O CRM pede ele para criar o primeiro admin."
+        "description": "Uma frase que só você sabe, com 12 caracteres ou mais. O CRM pede ela para criar o primeiro admin."
       }
     }
   },

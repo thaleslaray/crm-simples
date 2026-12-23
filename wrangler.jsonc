@@ -42,5 +42,7 @@
 
   "triggers": { "crons": ["*/5 * * * *"] },
 
-  "observability": { "enabled": true }
+  // Sem log por requisição: o endereço carrega segredos (webhook, convite, redefinição de senha, arquivo assinado).
+  // Os `console.*` e os erros continuam registrados.
+  "observability": { "enabled": true, "logs": { "invocation_logs": false } }
 }
