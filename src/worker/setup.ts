@@ -9,6 +9,11 @@ export const setup = new Hono<AppEnv>();
 
 const MAX_TRIES = 5;
 const WINDOW_MS = 60_000;
+const MIN_SETUP_CODE = 12;
+/** Valor que o `.dev.vars.example` já trouxe: está público no repositório, então nunca vale como código. */
+const EXAMPLE_SETUP_CODE = "troque-por-uma-frase-so-sua";
+
+const weakCode = (code: string) => code.trim().length < MIN_SETUP_CODE || code.trim() === EXAMPLE_SETUP_CODE;
 
 async function noUsers(env: Cloudflare.Env): Promise<boolean> {
   return !(await createDb(env.DB).query.user.findFirst({ columns: { id: true } }));
@@ -50,6 +55,8 @@ setup.post("/", async (c) => {
   const expected = c.env.SETUP_CODE;
   // A comparacao roda sempre, para nao vazar por tempo se o codigo bate. Sem SETUP_CODE a tela nunca abre.
   const codeOk = await sameCode(code, expected ?? "");
+  // Código previsível é recusado antes de qualquer comparação valer; o aviso só aparece enquanto não há usuário.
+  if (expected && weakCode(expected) && (await noUsers(c.env))) return c.json({ error: "codigo_fraco" }, 403);
   if (!expected || !codeOk || !(await noUsers(c.env))) return c.json({ error: "proibido" }, 403);
 
   const name = typeof body.name === "string" ? body.name.trim() : "";

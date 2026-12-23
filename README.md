@@ -1,12 +1,47 @@
+<div align="center">
+
 # CRM Simples
 
-CRM de atendimento pelo WhatsApp, com a cara do WhatsApp Web. A equipe inteira atende o mesmo número: as conversas
-chegam numa caixa de entrada compartilhada, cada uma tem um responsável e um status, e nada se perde.
+**CRM de atendimento pelo WhatsApp, com a cara do WhatsApp Web, para uma equipe que atende o mesmo número.**
 
-Roda inteiro na **sua** conta da Cloudflare e conversa com o WhatsApp pela [Uazapi](https://uazapi.com). Este guia
-leva você do clone ao CRM no ar, com o seu número conectado.
+[![versão 0.1.0](https://img.shields.io/badge/vers%C3%A3o-0.1.0-blue)](CHANGELOG.md)
+[![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-f38020)](https://developers.cloudflare.com/workers/)
+[![Node ≥22](https://img.shields.io/badge/Node-%E2%89%A522-339933)](https://nodejs.org)
+[![licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green)](LICENSE)
 
----
+<img src="docs/fluxo.svg" alt="O cliente manda mensagem no WhatsApp, o CRM na sua Cloudflare recebe e a equipe responde" width="760">
+
+</div>
+
+<details>
+<summary>Sumário</summary>
+
+- [Por que usar](#por-que-usar)
+- [O que ele faz](#o-que-ele-faz)
+- [Aviso de risco](#aviso-de-risco)
+- [Instalar com um prompt](#instalar-com-um-prompt)
+- [Uso](#uso)
+- [Instalação manual](#instalação-manual)
+- [Depois de instalar](#depois-de-instalar)
+- [Atualizar](#atualizar)
+- [Quanto custa](#quanto-custa)
+- [Como é testado](#como-é-testado)
+- [Rodar no seu computador](#rodar-no-seu-computador)
+- [Como funciona por dentro](#como-funciona-por-dentro)
+- [Estrutura do repositório](#estrutura-do-repositório)
+- [Limites conhecidos](#limites-conhecidos)
+- [Contribuindo](#contribuindo)
+- [Licença](#licença)
+
+</details>
+
+## Por que usar
+
+As conversas chegam numa caixa de entrada compartilhada, cada uma tem um responsável e um status, e tudo roda na **sua** conta da Cloudflare.
+
+- Responder como no WhatsApp, com nota interna que o cliente não vê.
+- Funis, etiquetas, ficha do contato e equipe com papéis.
+- Banco e arquivos na sua conta, sem servidor de terceiros para o CRM.
 
 ## O que ele faz
 
@@ -22,17 +57,42 @@ leva você do clone ao CRM no ar, com o seu número conectado.
 - **Equipe.** Convite por link, papéis de admin e atendente.
 - **Tema claro e escuro**, no computador e no celular.
 
-## O que você precisa
+## Aviso de risco
 
-- Uma conta na **Cloudflare** com o plano **Workers Paid** (US$ 5/mês), por causa das filas e dos Durable Objects.
-- Um servidor da **Uazapi** e o **Admin Token** dele (o `admintoken`, que lista e cria instâncias).
-- Uma conta no **GitHub**, onde fica o seu repositório do CRM.
-- **Node 22** ou mais novo e o **pnpm** (`corepack enable` instala a versão certa).
-- **Git** e o **GitHub CLI** (`gh`).
+> [!WARNING]
+> A conexão com o WhatsApp é pela [Uazapi](https://uazapi.com), que **não é a API oficial** da Meta: o número pode ser bloqueado. O CRM guarda conversas e dados dos seus clientes, e você responde por eles. A Cloudflare cobra o plano Workers Paid.
 
----
+## Instalar com um prompt
 
-## Instalar na sua Cloudflare
+Abra o **Claude Desktop** na aba **Code** (ou o Claude Code no terminal), cole o texto abaixo e envie:
+
+```text
+Instale o CRM Simples seguindo o guia
+https://raw.githubusercontent.com/thaleslaray/crm-simples/main/INSTALL.md
+Leia o guia inteiro antes de rodar qualquer comando e me diga o que vai fazer.
+```
+
+> [!NOTE]
+> Você precisa de:
+> - Uma conta na **Cloudflare** com o plano **Workers Paid** (US$ 5/mês), por causa das filas e dos Durable Objects.
+> - Um servidor da **Uazapi** e o **Admin Token** dele (o `admintoken`, que lista e cria instâncias).
+> - Uma conta no **GitHub**, onde fica o seu repositório do CRM.
+> - **Node 22** ou mais novo e o **pnpm** (`corepack enable` instala a versão certa).
+> - **Git** e o **GitHub CLI** (`gh`).
+
+## Uso
+
+No navegador, pelo endereço que aparece no fim da instalação. Para pedir ajuda ao Claude, dentro da pasta do seu CRM:
+
+```text
+/instalar
+```
+
+```text
+Traga as novidades do projeto original para o meu CRM e me diga o que mudou.
+```
+
+## Instalação manual
 
 A instalação deixa você com um repositório **seu** no GitHub ligado à **sua** conta da Cloudflare: cada push no `main`
 publica o CRM sozinho.
@@ -50,7 +110,7 @@ Sem terminal. Clique no botão e siga:
    Volte para a tela da Cloudflare: o seu usuário do GitHub aparece em "Git account".
 3. **Confira o nome.** "Project name" vira o nome do repositório no seu GitHub e do CRM na Cloudflare. Troque se já
    tiver um repositório com esse nome.
-4. **Digite o código de instalação** no campo `SETUP_CODE`: uma frase só sua, que você usa uma vez para criar o
+4. **Digite o código de instalação** no campo `SETUP_CODE`: uma frase só sua, com 12 caracteres ou mais, que você usa uma vez para criar o
    administrador. Os segredos do login e do webhook o próprio CRM gera sozinho (veja "Segredos gerados pelo CRM",
    abaixo). O resto da tela (banco, mídia, fila e comandos) já vem preenchido: não mexa.
 5. Clique em **Deploy**. O primeiro build leva de 1 a 3 minutos.
@@ -129,7 +189,7 @@ pnpm exec wrangler login
 ```
 
 Se for criar o admin pela tela de primeiro acesso (passo 5), grave o código de instalação (o comando pergunta o valor;
-escolha uma frase só sua):
+escolha uma frase só sua, com 12 caracteres ou mais):
 
 ```bash
 pnpm exec wrangler secret put SETUP_CODE --name crm-simples
@@ -156,8 +216,6 @@ Opcional: apagar fotos, vídeos e áudios com mais de 1 ano (a conversa passa a 
 ```bash
 pnpm exec wrangler r2 bucket lifecycle add crm-simples-media expire-365d --expire-days 365
 ```
-
----
 
 ## Depois de instalar
 
@@ -186,7 +244,18 @@ git pull upstream main
 git push
 ```
 
----
+## Quanto custa
+
+O plano **Workers Paid** da Cloudflare (a partir de US$ 5 por mês) e a sua assinatura da Uazapi. Recursos usados: D1, R2, Filas, Durable Objects e Cron.
+
+## Como é testado
+
+| Teste | O que prova |
+|---|---|
+| `pnpm check` | Tipos, regras dos testes e testes de borda da API, com uma Uazapi falsa. Roda antes de cada commit |
+| `pnpm test:e2e` | As telas no navegador, no computador e no celular, com uma Uazapi falsa |
+
+Na primeira vez, `pnpm exec playwright install chromium`. Detalhes em [docs/agents/testing.md](docs/agents/testing.md). Nada disso fala com o WhatsApp de verdade.
 
 ## Rodar no seu computador
 
@@ -208,22 +277,7 @@ pnpm dev
 
 Abra http://localhost:5173. O `.dev.vars` fica fora do git.
 
-## Testes
-
-```bash
-pnpm check
-```
-
-Tipos, regras dos testes e testes de borda (roda sozinho antes de cada commit).
-
-```bash
-pnpm test:e2e
-```
-
-Navegador de verdade (Playwright), no computador e no celular, com uma Uazapi falsa. Na primeira vez:
-`pnpm exec playwright install chromium`. Detalhes em [`docs/agents/testing.md`](docs/agents/testing.md).
-
----
+Para ver a tela de primeiro acesso local, preencha `SETUP_CODE` no `.dev.vars` com 12 caracteres ou mais.
 
 ## Como funciona por dentro
 
@@ -279,10 +333,36 @@ O CRM usa, nesta ordem: a instância escolhida em Configurações › Conexão d
 versão anterior dessa tela; e os segredos opcionais `UAZAPI_BASE_URL` e `UAZAPI_INSTANCE_TOKEN` (usados pelos
 testes). `DELETE /api/admin/uazapi` (só admin) apaga o que foi salvo pela tela.
 
-## Para quem vai mexer no código
+O log por requisição fica desligado (`invocation_logs: false`), para endereços com segredo não irem para o registro.
+
+## Estrutura do repositório
+
+```text
+src/worker/          API, webhook, fila, rotina e login
+src/web/             site
+src/shared/          regras usadas pelos dois
+migrations/          migrações do banco
+test/ e e2e/         testes
+INSTALL.md           guia que o agente segue no "Instalar com um prompt"
+```
 
 - [`AGENTS.md`](AGENTS.md): como o projeto organiza tickets, testes e revisão.
 - [`CODING_STANDARDS.md`](CODING_STANDARDS.md): padrões de código e de testes.
 - [`.scratch/crm-whatsapp-v1/spec.md`](.scratch/crm-whatsapp-v1/spec.md): regras de negócio da v1.
 - [`.scratch/design-whatsapp/spec.md`](.scratch/design-whatsapp/spec.md): o visual estilo WhatsApp.
 - O tipo `Env` é escrito à mão em `src/worker/env.d.ts`: atualize ao criar binding ou segredo.
+
+## Limites conhecidos
+
+- Atende um número de WhatsApp por instalação.
+- Reação com emoji só em mensagem do cliente com até 7 dias, uma por mensagem da equipe.
+- O CRM não manda e-mail: convites e senhas novas são links que você envia.
+- Grupos, chamadas e recursos fora do que está acima não são tratados.
+
+## Contribuindo
+
+Veja [CONTRIBUTING.md](CONTRIBUTING.md). Mudanças estão em [CHANGELOG.md](CHANGELOG.md). Para avisar de uma falha de segurança, veja [SECURITY.md](SECURITY.md).
+
+## Licença
+
+[MIT](LICENSE), Thales Laray.

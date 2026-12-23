@@ -39,6 +39,8 @@ export function FirstAccessPage() {
     // Recarrega por inteiro: a sessão acabou de nascer e o cliente de auth precisa lê-la do zero.
     if (r.ok) return window.location.assign("/");
     if (r.status === 429) setError("Muitas tentativas. Espere um minuto e tente de novo.");
+    else if (r.error === "codigo_fraco")
+      setError("O SETUP_CODE deste CRM é o do exemplo ou tem menos de 12 caracteres. Troque o segredo na Cloudflare e tente de novo.");
     else if (r.status === 403) setError("O código de instalação não confere, ou este CRM já tem um administrador.");
     else if (r.status === 400) setError("Confira os dados: nome, e-mail e senha com pelo menos 12 caracteres.");
     else setError("Não foi possível criar o acesso agora. Tente de novo em instantes.");

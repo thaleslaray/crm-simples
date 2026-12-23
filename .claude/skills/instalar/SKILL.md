@@ -90,7 +90,7 @@ informada de novo e o número reconectado (o endereço do webhook muda). Quem qu
 como segredos da Cloudflare, que vencem o banco.
 
 Se o usuário vai criar o admin pela tela de primeiro acesso (passo 6), grave também o código de instalação. Ele mesmo
-digita o valor (uma frase só dele), então entregue o comando para rodar com `!`:
+digita o valor (uma frase só dele, com 12 caracteres ou mais; código menor é recusado), então entregue o comando para rodar com `!`:
 
 ```bash
 ! pnpm exec wrangler secret put SETUP_CODE --name crm-simples
