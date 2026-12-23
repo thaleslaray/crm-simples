@@ -8,7 +8,7 @@ O dono vende vários produtos pelo WhatsApp com várias campanhas pagas ao mesmo
 
 Separar a **pessoa** (contato, como hoje) do **negócio** (um interesse num produto). O negócio tem produto, valor, etapa, origem e situação (aberto, ganho, perdido) e passa a ser o cartão do funil. O admin cadastra **produtos** e **campanhas**; cada campanha gera um código e um link de WhatsApp com o código na mensagem. Quando o cliente manda o código, o CRM cria o negócio sozinho, já com produto e campanha. Um **relatório** mostra, por campanha, quantos negócios nasceram, fecharam e quanto faturaram.
 
-Base da decisão: pesquisa de 265 fontes (manuais de 10 CRMs, especialistas, abandono de CRM) em `/Users/thaleslaray/pesquisas/pesquisa-crm-simples-produtos-campanhas-decisao-2026-11-06.md`. Meta: o mais simples que funciona.
+Base da decisão: pesquisa de 265 fontes (manuais de 10 CRMs, especialistas, abandono de CRM) (relatório interno, fora do repositório). Meta: o mais simples que funciona.
 
 ## User Stories
 
